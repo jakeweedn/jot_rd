@@ -17,6 +17,17 @@ class NotesService {
 
     }
 
+    deleteNote(noteId) {
+
+        const noteIndex = AppState.notes.findIndex(note => note.id == noteId)
+        console.log('note 📝', noteIndex);
+
+        AppState.notes.splice(noteIndex, 1);
+
+        // this.saveNotes()
+
+
+    }
 
 
 }

@@ -56,11 +56,25 @@ export class NotesController {
                 
                 `
 
-
         }
 
 
+    }
 
+    deleteNote(noteId) {
+
+        const confirmed = window.confirm('Are you sure you want to delete this note?')
+
+        if (!confirmed) {
+
+            return
+        }
+
+        console.log('deleting note with id of' + noteId)
+
+        notesService.deleteNote(noteId)
 
     }
+
+
 }
