@@ -20,9 +20,47 @@ export class Note {
 
         return /*HTML*/ `
 
-        <h3> ${this.title} </h3>
+        
+       <div class="note-border note-hover my-3" style="border-color: ${this.color};" onclick = "app.notesController.selectActiveNote('${this.id}')"> 
+        <h2 class = "text-center"> ${this.title} </h2>
+        <h4> Created on: ${this.createdDate} </h4>
+
+        
+        
+        <p class = "text-center"> ${this.body} </p>
+
+        
+        
+        </div>
         
         `
+    }
+
+    get activeNoteTemplate() {
+
+        return /*HTML*/ `
+        <div class = "active-border mx-3">
+        <h1 class="text-center"> ${this.title} </h1>
+
+        <p class = "text-center"> Created on: ${this.createdDate}, Updated on: ${this.updatedDate}  </p>
+
+        <div class = "text-center"> ${this.body} </div>
+
+        
+
+        </div> 
+        `
+    }
+
+    get createdDate() {
+
+        return this.createdAt.toLocaleDateString()
+
+    }
+
+    get updatedDate() {
+
+        return this.updatedAt.toLocaleDateString()
     }
 
 

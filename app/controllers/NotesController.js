@@ -1,4 +1,5 @@
 import { AppState } from "../AppState.js";
+import { notesService } from "../services/NotesService.js";
 
 
 export class NotesController {
@@ -6,6 +7,12 @@ export class NotesController {
     constructor() {
 
         this.drawNotes()
+        this.drawActiveNote() //might not need anymore
+
+        //Observers:
+
+        AppState.on('notes', this.drawNotes)
+        AppState.on('activeNote', this.drawActiveNote)
 
 
 
@@ -22,6 +29,38 @@ export class NotesController {
 
         const noteListingElem = document.getElementById('note-listings')
         noteListingElem.innerHTML = noteListingContent
+
+    }
+
+    selectActiveNote(noteId) {
+        console.log('☁️', noteId);
+        notesService.selectActiveNote(noteId)
+
+    }
+
+    drawActiveNote() {
+
+        const activeNoteElement = document.getElementById("active-note")
+        const activeNote = AppState.activeNote
+        if (activeNote != null) {
+
+            activeNoteElement.innerHTML = activeNote.activeNoteTemplate
+        }
+
+        else {
+
+            activeNoteElement.innerHTML = `
+                    <div class = "card text-secondary p-4 mx-5">
+                    <h2> Please Select a Note to Get Started. </h2>
+                    </div>
+                
+                `
+
+
+        }
+
+
+
 
     }
 }
