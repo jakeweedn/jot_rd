@@ -1,5 +1,6 @@
 import { AppState } from "../AppState.js";
 import { notesService } from "../services/NotesService.js";
+import { getFormData } from "../utils/FormHandler.js";
 
 
 export class NotesController {
@@ -57,6 +58,24 @@ export class NotesController {
                 `
 
         }
+
+
+    }
+
+    createNote(noteId) {
+
+        event.preventDefault()
+        let form = event.target
+
+        console.log('A new note')
+
+        const noteData = getFormData(form)
+        console.log('note data from the form', noteData)
+
+        notesService.createNote(noteData)
+
+        //@ts-ignore
+        form.reset()
 
 
     }

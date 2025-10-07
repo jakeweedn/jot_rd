@@ -31,7 +31,7 @@
     <div class="row">
       <div class="col-md-6">
 
-        <form>
+        <form onsubmit="app.notesController.createNote()">
 
           <div>
 
@@ -41,13 +41,31 @@
 
           </div>
 
+          <select>
+
+            <option value="red"> Red </option>
+            <option value="yellow"> Yellow </option>
+            <option value="blue"> Blue </option>
+            <option value="green"> Green </option>
+            <option value="purple"> Purple </option>
+
+
+
+          </select>
+
           <div class="mt-2">
 
-            <button type="submit" class> Create + </button>
+            <button type="submit" class="btn btn-info"> Create + </button>
           </div>
 
 
         </form>
+
+
+        <div class="my-2">
+          <p> Note count: 0</p>
+
+        </div>
 
 
       </div>

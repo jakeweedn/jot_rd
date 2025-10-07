@@ -7,6 +7,9 @@ class ObservableAppState extends EventEmitter {
   /**@type {import('./models/Example.js').Example[]} */
   examples = []
 
+
+  noteCount = 0;
+
   /** @type {Note[]} */
   notes = [
 
