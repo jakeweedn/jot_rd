@@ -47,7 +47,7 @@ export class Note {
         <div class = "text-center"> ${this.body} </div>
 
         <div class = "text-center my-3">
-        <button class = "btn btn-warning" onclick = "app.notesController.deleteNote('${this.id}')" > Delete Note 
+        <button class = "btn btn-warning" onclick = "app.notesController.deleteNote('${this.id}'); app.notesController.subtractNoteCount()" > Delete Note 
         
         </button>
         </div> 

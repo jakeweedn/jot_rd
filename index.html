@@ -31,7 +31,7 @@
     <div class="row">
       <div class="col-md-6">
 
-        <form onsubmit="app.notesController.createNote()">
+        <form onsubmit="app.notesController.createNote(); app.notesController.addNoteCount()">
 
           <div>
 
@@ -63,7 +63,7 @@
 
 
         <div class="my-2">
-          <p> Note count: 0</p>
+          <p id="note-count"> Note count: 2</p>
 
         </div>
 

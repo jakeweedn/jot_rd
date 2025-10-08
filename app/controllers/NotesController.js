@@ -2,7 +2,6 @@ import { AppState } from "../AppState.js";
 import { notesService } from "../services/NotesService.js";
 import { getFormData } from "../utils/FormHandler.js";
 
-
 export class NotesController {
 
     constructor() {
@@ -92,6 +91,36 @@ export class NotesController {
         console.log('deleting note with id of' + noteId)
 
         notesService.deleteNote(noteId)
+
+    }
+
+
+    //Keeping the note count updated on the page: 
+
+    addNoteCount() {
+
+        console.log('adding note count')
+        notesService.addNoteCount()
+        this.drawNoteCount()
+
+
+    }
+
+    subtractNoteCount() {
+
+        console.log('subtracting note count')
+        notesService.subtractNoteCount()
+        this.drawNoteCount()
+
+
+    }
+
+    drawNoteCount() {
+
+        const noteElem = document.getElementById('note-count')
+        const notes = AppState.noteCount
+
+        noteElem.innerText = `Note count: ${notes.toString()}`
 
     }
 

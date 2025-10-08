@@ -47,6 +47,28 @@ class NotesService {
     }
 
 
+    //Keeping the note count updated on the page:
+
+    addNoteCount() {
+
+        console.log('service-click')
+        AppState.noteCount++
+        console.log(AppState.noteCount)
+
+
+
+
+    }
+
+    subtractNoteCount() {
+
+        console.log('something weird')
+        AppState.noteCount--
+        console.log(AppState.noteCount)
+
+
+    }
+
 }
 
 

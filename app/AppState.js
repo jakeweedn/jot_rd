@@ -8,7 +8,7 @@ class ObservableAppState extends EventEmitter {
   examples = []
 
 
-  noteCount = 0;
+  noteCount = 2;
 
   /** @type {Note[]} */
   notes = [
