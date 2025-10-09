@@ -41,7 +41,7 @@
 
           </div>
 
-          <select>
+          <!-- <select name="color" id="note-colors" required>
 
             <option value="red"> Red </option>
             <option value="yellow"> Yellow </option>
@@ -51,11 +51,16 @@
 
 
 
-          </select>
+          </select> -->
 
+
+          <label for="note-color">Note Color</label>
+          <input id="note-color" type="color" required name="color">
           <div class="mt-2">
 
-            <button type="submit" class="btn btn-info"> Create + </button>
+            <!-- <input name="createdAt" type="date" id="note-created-at-date" class="form-control" required> -->
+
+            <button type="submit" class="btn btn-info my-2"> Create + </button>
           </div>
 
 
@@ -63,7 +68,7 @@
 
 
         <div class="my-2">
-          <p id="note-count"> Note count: 2</p>
+          <p id="note-count"> Note count: 0</p>
 
         </div>
 

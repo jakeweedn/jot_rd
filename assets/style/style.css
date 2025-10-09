@@ -33,3 +33,9 @@ main {
 
   border: inset 10px;
 }
+
+textarea {
+
+  width: 400px;
+  height: 200px;
+}

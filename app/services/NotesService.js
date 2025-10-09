@@ -1,5 +1,6 @@
 import { AppState } from "../AppState.js";
 import { Note } from "../models/Note.js";
+import { loadState, saveState } from "../utils/Store.js";
 
 class NotesService {
 
@@ -28,6 +29,8 @@ class NotesService {
 
         console.log('Notes after adding new note', AppState.notes)
 
+        this.saveNotesToLocal()
+
         //this.createNotes()
 
 
@@ -41,7 +44,9 @@ class NotesService {
 
         AppState.notes.splice(noteIndex, 1);
 
-        // this.saveNotes()
+        AppState.activeNote = null; //this line ensures active note is no longer displayed after it is deleted
+
+        this.saveNotesToLocal()
 
 
     }
@@ -49,25 +54,66 @@ class NotesService {
 
     //Keeping the note count updated on the page:
 
-    addNoteCount() {
+    // addNoteCount() {
 
-        console.log('service-click')
-        AppState.noteCount++
-        console.log(AppState.noteCount)
+    //     console.log('service-click')
+    //     AppState.noteCount++
+    //     console.log(AppState.noteCount)
+
+
+
+
+
+
+    // }
+
+    // subtractNoteCount() {
+
+    //     console.log('something weird')
+    //     AppState.noteCount--
+    //     console.log(AppState.noteCount)
+
+
+    // }
+
+
+    saveActiveNote(updatedData) {
+
+        console.log("Is this working?")
+        const activeNote = AppState.activeNote
+
+        activeNote.body = updatedData.body
+        activeNote.updatedAt = new Date()
+
+        AppState.emit('activeNote')
+        this.saveNotesToLocal()
+
 
 
 
 
     }
 
-    subtractNoteCount() {
 
-        console.log('something weird')
-        AppState.noteCount--
-        console.log(AppState.noteCount)
+    //Local Stoarge: 
 
+    loadNotesFromLocal() {
+
+        let notes = loadState('notes', [Note])
+        console.log('loaded data', notes)
+        AppState.notes = notes
+        // AppState.noteCount = AppState.notes.length
 
     }
+
+    saveNotesToLocal() {
+
+        console.log('saving notes')
+        let notes = AppState.notes
+        saveState('notes', notes)
+    }
+
+
 
 }
 

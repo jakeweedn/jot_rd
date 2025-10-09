@@ -9,10 +9,14 @@ export class NotesController {
         this.drawNotes()
         this.drawActiveNote() //might not need anymore
 
+
         //Observers:
 
         AppState.on('notes', this.drawNotes)
+        AppState.on('notes', this.drawNoteCount)
         AppState.on('activeNote', this.drawActiveNote)
+
+        notesService.loadNotesFromLocal()
 
 
 
@@ -92,33 +96,52 @@ export class NotesController {
 
         notesService.deleteNote(noteId)
 
-    }
-
-
-    //Keeping the note count updated on the page: 
-
-    addNoteCount() {
-
-        console.log('adding note count')
-        notesService.addNoteCount()
-        this.drawNoteCount()
 
 
     }
 
-    subtractNoteCount() {
 
-        console.log('subtracting note count')
-        notesService.subtractNoteCount()
-        this.drawNoteCount()
+
+
+    saveActiveNote() {
+        event.preventDefault()
+        console.log('🥔');
+
+        let form = event.target
+        console.log('🎯', form);
+        let formData = getFormData(form)
+        console.log('✏️', formData)
+
+        notesService.saveActiveNote(formData)
+
 
 
     }
+
+    // Keeping the note count updated on the page: 
+
+    // addNoteCount() {
+
+    //     console.log('adding note count')
+    //     notesService.addNoteCount()
+    //     this.drawNoteCount()
+
+
+    // }
+
+    // subtractNoteCount() {
+
+    //     console.log('subtracting note count')
+    //     notesService.subtractNoteCount()
+    //     this.drawNoteCount()
+
+
+    // }
 
     drawNoteCount() {
 
         const noteElem = document.getElementById('note-count')
-        const notes = AppState.noteCount
+        const notes = AppState.notes.length
 
         noteElem.innerText = `Note count: ${notes.toString()}`
 
