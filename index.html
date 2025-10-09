@@ -14,34 +14,15 @@
 
 <body data-bs-theme="light">
   <header>
-    <nav class="navbar bg-codeworks text-light gap-2 px-2">
+    <nav class="navbar bg-orange text-light gap-2 px-2 d-flex justify-content-center">
       <img src="./assets/img/logo.png" height="45" alt="" loading="lazy">
-      <div><b>jot_rd</b></div>
-      <div class="ms-auto" id="authstate"></div>
+      <div> <b> jot_rd </b> </div>
+      <div class="" id="authstate"></div>
       </div>
     </nav>
   </header>
 
-  <h1 class="text-center"> Jot. </h1>
-
-  <main class="container-fluid">
-
-    <!-- Notes Form -->
-
-    <div class="row">
-      <div class="col-md-6">
-
-        <form onsubmit="app.notesController.createNote(); app.notesController.addNoteCount()">
-
-          <div>
-
-            <label for="note-title"> Add a Jot </label>
-            <input type="string" name="title" id="note-title" minlength="3" maxlength="15" placeholder="Jot Title"
-              required>
-
-          </div>
-
-          <!-- <select name="color" id="note-colors" required>
+  <!-- <select name="color" id="note-colors" required>
 
             <option value="red"> Red </option>
             <option value="yellow"> Yellow </option>
@@ -53,12 +34,35 @@
 
           </select> -->
 
+  <!-- <input name="createdAt" type="date" id="note-created-at-date" class="form-control" required> -->
+  <h1 class="text-center my-3"> Jot. </h1>
+
+  <main class="container-fluid">
+
+
+
+    <div class="row form1 mx-5 bg-orange d-flex">
+      <div id="note-column" class="col-md-6">
+
+
+        <!-- Start of form:  -->
+        <form onsubmit="app.notesController.createNote(); app.notesController.addNoteCount()">
+
+          <div class="my-2">
+
+            <label for="note-title"> Add a Jot </label>
+            <input type="string" name="title" id="note-title" minlength="3" maxlength="15" placeholder="Jot Title"
+              required>
+
+          </div>
+
+
 
           <label for="note-color">Note Color</label>
           <input id="note-color" type="color" required name="color">
           <div class="mt-2">
 
-            <!-- <input name="createdAt" type="date" id="note-created-at-date" class="form-control" required> -->
+
 
             <button type="submit" class="btn btn-info my-2"> Create + </button>
           </div>
@@ -66,55 +70,65 @@
 
         </form>
 
+        <!-- End of form -->
 
+
+        <!-- Start of note count -->
         <div class="my-2">
           <p id="note-count"> Note count: 0</p>
 
         </div>
 
+        <!-- End of note count -->
+
+
+        <!-- This div closes column -->
+
+
+
+
+        <div id="note-listings">
+
+
+
+
+        </div>
+
+
 
       </div>
+      <!-- This div closes the column -->
 
+
+      <section id="active-note" class="col-md-6 my-3">
+
+
+
+
+
+      </section>
 
 
     </div>
+    <!-- This div closes row  -->
 
 
 
 
-    <!-- <div class="row"> -->
-
-    <!-- For Note Template -->
-    <section class="col-md-3">
-      <div id="note-listings">
 
 
-
-
-      </div>
-
-
-
-    </section>
-
-    <!-- </div> -->
-
+    🦧
     <!-- For Active Note Template -->
-    <section id="active-note" class="col-md-6">
-
-
-
-
-
-    </section>
-
 
 
   </main>
 
-  <footer class="text-bg-dark">
+
+
+  <footer class="text-bg-orange">
     <div class="text-center">
-      <p class="mb-0"><small>Made with <i class="mdi mdi-heart text-pink"></i> by CodeWorks</small></p>
+      <p class="mb-0"><small>Made with <i class="mdi mdi-heart text-pink"></i> by Orangutan Services 🦧 <i
+            class="mdi mdi-alpha-r-circle-outline"></i></small></p>
     </div>
   </footer>
 
